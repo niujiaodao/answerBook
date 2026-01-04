@@ -1,0 +1,50 @@
+<!--pages/answerbook/index.wxml-->
+<view class="container">
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">⚡ 答案之書 ⚡</text>
+    <text class="subtitle">心中默唸你的問題，翻開書頁...</text>
+  </view>
+
+  <!-- 书籍 -->
+  <view class="book-container">
+    <view class="book" bindtap="openBook">
+      <view class="book-cover {{answer ? 'opened' : ''}}">
+        <text class="book-title">🔮 答案之書 🔮</text>
+        <text class="book-hint">🪄 點擊翻開</text>
+      </view>
+      <view class="book-page {{answer ? 'visible' : ''}}">
+        <view class="page-content" wx:if="{{answer}}">
+          <text class="answer-text-zh">{{answer.zh}}</text>
+          <text class="answer-text-en">{{answer.en}}</text>
+          <view class="countdown {{isShowingAnswer ? '' : 'hidden'}}">
+            <text class="countdown-text">{{countdown}}</text>
+            <text class="countdown-label">⏳ 秒後可重新提問</text>
+          </view>
+        </view>
+        <view class="page-content" wx:else>
+          <text class="question-hint">心中默唸你的問題</text>
+          <text class="question-hint">然後點擊書頁</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="btn-primary" bindtap="getAnswer" disabled="{{answer}}">
+      {{answer ? '請等待...' : '🪄 翻開書頁'}}
+    </button>
+  </view>
+
+  <!-- 歷史記錄 -->
+  <view class="history" wx:if="{{history.length > 0}}">
+    <view class="history-title">⚡ 歷史記錄 ⚡</view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{history}}" wx:key="index">
+        <text class="history-answer">{{item.zh}}</text>
+        <text class="history-answer-en">{{item.en}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/answerbook/index",
+    "pages/index/index",
+    "pages/example/index"
+  ],
+  "window": {
+    "backgroundColor": "#0f0c29",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0f0c29",
+    "navigationBarTitleText": "答案之书",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
